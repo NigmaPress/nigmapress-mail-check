@@ -1,0 +1,652 @@
+/* ==========================================================================
+   Базовые стили NigmaPress (как в CF7-аддоне и других плагинах)
+   ========================================================================== */
+
+.npe-wrap {
+    --npe-bg: #f6f7f9;
+    --npe-surface: #ffffff;
+    --npe-border: #e3e6ea;
+    --npe-border-strong: #cdd3da;
+    --npe-text: #1d2327;
+    --npe-muted: #646970;
+    --npe-accent: #2563eb;
+    --npe-accent-hover: #1d4ed8;
+    --npe-accent-soft: #eff6ff;
+    --npe-ok: #0f7b4f;
+    --npe-ok-soft: #ecfdf3;
+    --npe-warn: #b45309;
+    --npe-warn-soft: #fff7ed;
+    --npe-error: #b32d2e;
+    --npe-error-soft: #fef2f2;
+    max-width: 1200px;
+    margin: 24px 24px 64px 0;
+    padding: 28px;
+    border-radius: 18px;
+    background: var(--npe-bg);
+    color: var(--npe-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.npe-wrap *,
+.npe-wrap *::before,
+.npe-wrap *::after {
+    box-sizing: border-box;
+}
+
+.npe-wrap [hidden] {
+    display: none !important;
+}
+
+.npe-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.npe-header__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #fff;
+    box-shadow: 0 6px 16px rgb(37 99 235 / 20%);
+}
+
+.npe-header__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.npe-wrap h1 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+.npe-wrap h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.npe-wrap h3 {
+    margin: 0;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.npe-muted,
+.npe-wrap .description {
+    color: var(--npe-muted);
+}
+
+.npe-muted {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.npe-wrap code {
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: #f2f4f7;
+    color: #3c434a;
+}
+
+.npe-card {
+    display: grid;
+    gap: 18px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    border: 1px solid var(--npe-border);
+    border-radius: 14px;
+    background: var(--npe-surface);
+    box-shadow: 0 1px 2px rgb(16 24 40 / 4%);
+}
+
+.npe-card > * {
+    min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.npe-card:last-child {
+    margin-bottom: 0;
+}
+
+.npe-card__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+.npe-card__head h2,
+.npe-card__head h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.npe-wrap input[type="text"],
+.npe-wrap input[type="email"],
+.npe-wrap input[type="url"],
+.npe-wrap select,
+.npe-wrap textarea {
+    max-width: 100%;
+    min-height: 40px;
+    padding: 7px 11px;
+    border: 1px solid var(--npe-border-strong);
+    border-radius: 8px;
+    color: var(--npe-text);
+    font-size: 13px;
+    line-height: 24px;
+    background-color: #fff;
+}
+
+.npe-wrap input:focus,
+.npe-wrap select:focus,
+.npe-wrap textarea:focus {
+    border-color: #93c5fd;
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+.npe-wrap .npe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    min-height: 36px;
+    height: auto;
+    padding: 8px 14px;
+    border: 1px solid var(--npe-border-strong);
+    border-radius: 9px;
+    background: var(--npe-surface);
+    box-shadow: none;
+    color: var(--npe-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.npe-wrap .npe-btn:hover {
+    border-color: var(--npe-border-strong);
+    background: var(--npe-bg);
+    color: var(--npe-text);
+}
+
+.npe-wrap .npe-btn--primary {
+    border-color: var(--npe-accent);
+    background: var(--npe-accent);
+    color: #fff;
+}
+
+.npe-wrap .npe-btn--primary:hover {
+    border-color: var(--npe-accent-hover);
+    background: var(--npe-accent-hover);
+    color: #fff;
+}
+
+.npe-wrap .npe-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.npe-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.npe-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--npe-border);
+    border-left: 4px solid var(--npe-border-strong);
+    border-radius: 10px;
+    background: var(--npe-surface);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.npe-alert p {
+    margin: 0;
+}
+
+.npe-alert--warning {
+    border-color: #fed7aa;
+    border-left-color: var(--npe-warn);
+    background: var(--npe-warn-soft);
+    color: #7c2d12;
+}
+
+.npe-alert--error {
+    border-color: #fecaca;
+    border-left-color: var(--npe-error);
+    background: var(--npe-error-soft);
+    color: #7f1d1d;
+}
+
+.npe-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+}
+
+/* ==========================================================================
+   Стили страницы «Проверка почты»
+   ========================================================================== */
+
+.npe-mail-form {
+    display: grid;
+    gap: 16px;
+}
+
+.npe-mail-field {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+}
+
+.npe-mail-field label {
+    font-weight: 600;
+    color: var(--npe-text);
+}
+
+.npe-mail-field input[type="email"],
+.npe-mail-field input[type="text"] {
+    width: min(100%, 480px);
+}
+
+.npe-mail-field .description {
+    margin: 0;
+    font-size: 12.5px;
+}
+
+.npe-mail-required {
+    color: var(--npe-error);
+}
+
+.npe-mail-optional {
+    color: var(--npe-muted);
+    font-weight: 400;
+}
+
+.npe-mail-actions {
+    justify-content: flex-start;
+    margin-top: 2px;
+}
+
+.npe-mail-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cbd5e1;
+    border-top-color: var(--npe-accent);
+    border-radius: 50%;
+    animation: npe-mail-spin 0.7s linear infinite;
+}
+
+@keyframes npe-mail-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.npe-mail-progress {
+    display: grid;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--npe-border);
+}
+
+.npe-mail-progress__text {
+    margin: 0;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.npe-mail-steps {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.npe-mail-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--npe-muted);
+    font-size: 13px;
+}
+
+.npe-mail-step__marker {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--npe-border-strong);
+    border-radius: 50%;
+    background: #fff;
+}
+
+.npe-mail-step.is-current {
+    color: var(--npe-text);
+    font-weight: 600;
+}
+
+.npe-mail-step.is-current .npe-mail-step__marker {
+    border-color: var(--npe-accent);
+    background: var(--npe-accent-soft);
+}
+
+.npe-mail-step.is-done {
+    color: var(--npe-ok);
+}
+
+.npe-mail-step.is-done .npe-mail-step__marker {
+    border-color: var(--npe-ok);
+    background: var(--npe-ok);
+}
+
+.npe-mail-step.is-warning {
+    color: var(--npe-warn);
+}
+
+.npe-mail-step.is-warning .npe-mail-step__marker {
+    border-color: var(--npe-warn);
+    background: var(--npe-warn);
+}
+
+.npe-mail-step.is-error {
+    color: var(--npe-error);
+}
+
+.npe-mail-step.is-error .npe-mail-step__marker {
+    border-color: var(--npe-error);
+    background: var(--npe-error);
+}
+
+.npe-mail-error {
+    margin: 0;
+}
+
+.npe-mail-empty p {
+    margin: 0;
+}
+
+.npe-mail-meta {
+    margin: 0;
+    color: var(--npe-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.npe-mail-meta strong {
+    color: var(--npe-text);
+}
+
+.npe-mail-badge--ok {
+    border-color: #a7f3d0;
+    background: var(--npe-ok-soft);
+    color: var(--npe-ok);
+}
+
+.npe-mail-badge--warning {
+    border-color: #fed7aa;
+    background: var(--npe-warn-soft);
+    color: var(--npe-warn);
+}
+
+.npe-mail-badge--error {
+    border-color: #fecaca;
+    background: var(--npe-error-soft);
+    color: var(--npe-error);
+}
+
+.npe-mail-checks {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.npe-mail-check {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px solid var(--npe-border);
+    border-left: 4px solid var(--npe-border-strong);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.npe-mail-check--ok {
+    border-left-color: var(--npe-ok);
+}
+
+.npe-mail-check--info {
+    border-left-color: var(--npe-accent);
+}
+
+.npe-mail-check--warning {
+    border-left-color: var(--npe-warn);
+}
+
+.npe-mail-check--error {
+    border-left-color: var(--npe-error);
+}
+
+.npe-mail-check__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.npe-mail-check__message {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.npe-mail-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.npe-mail-status--ok {
+    border-color: #a7f3d0;
+    background: var(--npe-ok-soft);
+    color: var(--npe-ok);
+}
+
+.npe-mail-status--info {
+    border-color: #bfdbfe;
+    background: var(--npe-accent-soft);
+    color: var(--npe-accent-hover);
+}
+
+.npe-mail-status--warning {
+    border-color: #fed7aa;
+    background: var(--npe-warn-soft);
+    color: var(--npe-warn);
+}
+
+.npe-mail-status--error {
+    border-color: #fecaca;
+    background: var(--npe-error-soft);
+    color: var(--npe-error);
+}
+
+.npe-mail-details {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--npe-muted);
+}
+
+.npe-mail-details summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.npe-mail-details ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+.npe-mail-details li {
+    margin: 2px 0;
+    word-break: break-word;
+}
+
+.npe-mail-table-wrap {
+    overflow-x: auto;
+}
+
+.npe-mail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.npe-mail-table th,
+.npe-mail-table td {
+    vertical-align: top;
+    text-align: left;
+}
+
+.npe-mail-table th[scope="row"] {
+    width: 220px;
+    font-weight: 600;
+}
+
+.npe-mail-notes {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.npe-mail-notes li {
+    margin: 2px 0;
+}
+
+.npe-mail-note--warning {
+    color: var(--npe-warn);
+}
+
+.npe-mail-note--error {
+    color: var(--npe-error);
+    font-weight: 600;
+}
+
+.npe-mail-note--info {
+    color: var(--npe-muted);
+}
+
+.npe-mail-notices {
+    display: grid;
+    gap: 6px;
+}
+
+.npe-mail-notice {
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid var(--npe-border-strong);
+    border-radius: 8px;
+    background: #f9fafb;
+    color: var(--npe-text);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.npe-mail-notice--ok {
+    border-color: #a7f3d0;
+    border-left-color: var(--npe-ok);
+    background: var(--npe-ok-soft);
+    color: #065f46;
+}
+
+.npe-mail-notice--info {
+    border-color: #bfdbfe;
+    border-left-color: var(--npe-accent);
+    background: var(--npe-accent-soft);
+    color: #1e3a8a;
+}
+
+.npe-mail-notice--warning {
+    border-color: #fed7aa;
+    border-left-color: var(--npe-warn);
+    background: var(--npe-warn-soft);
+    color: #7c2d12;
+}
+
+.npe-mail-notice--error {
+    border-color: #fecaca;
+    border-left-color: var(--npe-error);
+    background: var(--npe-error-soft);
+    color: #7f1d1d;
+}
+
+.npe-mail-error-text {
+    margin: 0;
+    color: var(--npe-error);
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.npe-mail-debug {
+    max-height: 420px;
+    margin: 8px 0 0;
+    padding: 12px 14px;
+    overflow: auto;
+    border-radius: 8px;
+    background: #111827;
+    color: #e5e7eb;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
